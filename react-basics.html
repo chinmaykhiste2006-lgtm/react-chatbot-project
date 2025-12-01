@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+
+.class-red{
+font-family: arial;
+  padding: 13px 17px;
+  background-color: red;
+  border-radius: 10px;
+  border: none;
+}
+
+.class-green{
+font-family: arial;
+  padding: 13px 17px;
+  background-color: green;
+  border-radius: 10px;
+  border: none;
+}
+
+    </style>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      function App() {
+        const [isON, setIsON] = React.useState(true);
+
+        function toggle(){
+               isON ?
+       setIsON(false) :
+       setIsON(true);
+        }
+
+        return (
+          <>
+          <button onClick={toggle}
+          className={isON ?
+            "class-green" :
+            "class-red"
+          }>
+            {isON ?
+             'ON' : 
+              'OFF'
+            }
+          </button>
+            </>
+        );
+      }
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
