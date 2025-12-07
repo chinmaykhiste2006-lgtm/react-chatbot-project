@@ -8,7 +8,7 @@ export function CheckoutHeader() {
                 <div className="header-content">
                     <div className="checkout-header-left-section">
                         <Link to="/">
-                            <img className="logo" src="images/logo-white.png" />
+                            <img className="logo" src="images/logo.png" />
                             <img className="mobile-logo" src="images/mobile-logo.png" />
                         </Link>
                     </div>
