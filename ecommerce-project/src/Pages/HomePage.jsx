@@ -3,15 +3,16 @@ import { useEffect, useState } from 'react';
 import { Header } from '../components/Header';
 import './HomePage.css';
 
-    export function HomePage() {
+    export function HomePage({ cart }) {
 const [products, setProducts] = useState([]);
 
         useEffect(() => {
-            axios.get('http://localhost:3000/api/products')
+            axios.get('/api/products')
             .then((response) => {
                 setProducts(response.data);
             });
-        }, []);
+        });
+           
 
 
 
@@ -19,7 +20,7 @@ const [products, setProducts] = useState([]);
         <>
             <title>Ecommerce Project</title>
 
-            <Header />
+            <Header cart={cart} />
 
 
             <div className="home-page">
