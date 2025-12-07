@@ -20,8 +20,6 @@ setCart(response.data);
 }
 fetchAppData();
   }, []);
-  
-  
 
   return (
       <Routes>
