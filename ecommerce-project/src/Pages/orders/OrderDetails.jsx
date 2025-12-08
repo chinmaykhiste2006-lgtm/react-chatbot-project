@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import dayjs from "dayjs";
 import { Fragment } from "react";
 
-export function OrderDetails({order }){
+export function OrderDetails({ order }){
     return (
 
         <div className="order-details-grid">
@@ -32,7 +32,7 @@ export function OrderDetails({order }){
                     </div>
 
                     <div className="product-actions">
-                        <Link to="/tracking">
+                        <Link to={`/tracking/${order.id}/${orderProduct.product.id}`} >
                             <button className="track-package-button button-secondary">
                                 Track package
                             </button>

@@ -1,14 +1,39 @@
-import { Header } from '../components/Header';
+import { Header } from '../../components/Header';
 import { Link } from 'react-router';
+import { useParams } from 'react-router';
+import { useState,useEffect } from 'react';
+import axios from 'axios';
 import './TrackingPage.css';
+import dayjs from 'dayjs';
 
-export function TrackingPage() {
+export function TrackingPage({ cart }) {
+
+    const [order, setOrder] = useState(null);
+
+    useEffect(() => {
+
+        const fetchOrderData =  async () =>{
+            const response = await axios.get(`/api/orders/${orderId}?expand=products`);
+            setOrder(response.data)
+        }
+fetchOrderData();
+    },[orderId])
+ 
+const { orderId, productId } = useParams();
+
+
+if(!order) return null;
+
+
+const matchingOrder = order.find(orderId);
+const matchingProduct = order.products.find(productId);
+  
     return (
         <>
             <title>Tracking</title>
 
 
-            <Header />
+            <Header cart={cart}/>
 
             <div className="tracking-page">
                 <div className="order-tracking">
@@ -17,18 +42,18 @@ export function TrackingPage() {
                     </Link>
 
                     <div className="delivery-date">
-                        Arriving on Monday, June 13
+                        Arriving on {dayjs(matchingOrder.matchingProduct.estimatedDeliveryTimeMs).format('MMMM D')}
                     </div>
 
                     <div className="product-info">
-                        Black and Gray Athletic Cotton Socks - 6 Pairs
+                        {matchingProduct.name}
                     </div>
 
                     <div className="product-info">
-                        Quantity: 1
+                        Quantity:{ matchingOrder.matchingProduct.quantity};
                     </div>
 
-                    <img className="product-image" src="images/products/athletic-cotton-socks-6-pairs.jpg" />
+                    <img className="product-image" src={matchingProduct.image} />
 
                     <div className="progress-labels-container">
                         <div className="progress-label">
