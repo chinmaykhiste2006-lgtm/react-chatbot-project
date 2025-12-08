@@ -61,7 +61,6 @@ describe('Product component', () => {
             keywords: ["socks", "sports", "apparel"]
         };
 
-        
          const loadCart = vi.fn();
 
         render(<Product product={product} loadCart={loadCart} />);
