@@ -5,6 +5,7 @@ import { useState } from "react";
 
 export function Product({ product, loadCart }){
 const [quantity, setQuantity] = useState(1);
+const [isAdded, setIsAdded] = useState(false);
 
 const addToCart = async () => {
     
@@ -18,6 +19,13 @@ const addToCart = async () => {
      const selectQuantity = (event) => {
         const quantitySelected = Number(event.target.value);
         setQuantity(quantitySelected);  
+    }
+
+const showAddedToCart = async () => {
+
+setIsAdded(true);
+await new Promise(resolve => setTimeout(resolve, 2000));
+setIsAdded(false);
     }
 
     return (
@@ -61,13 +69,17 @@ const addToCart = async () => {
 
                         <div className="product-spacer"></div>
 
-                        <div className="added-to-cart">
+                        <div className="added-to-cart"
+                        style={{opacity: isAdded ? 1 : 0}}>
                             <img src="images/icons/checkmark.png" />
                             Added
                         </div>
 
                         <button className="add-to-cart-button button-primary"
-                        onClick={addToCart}>
+                        onClick = {() => {
+                            addToCart();
+                            showAddedToCart();
+                        }}>
                             Add to Cart
                         </button>
                     </div>

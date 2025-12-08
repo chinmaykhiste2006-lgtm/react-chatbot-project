@@ -6,7 +6,7 @@ import { Header } from '../../components/Header'
 import { OrderDetails } from './OrderDetails';
 import './OrdersPage.css'
 
-export function OrdersPage({ cart }) {
+export function OrdersPage({ cart, loadCart }) {
     const [orders, setOrders] = useState([]);
 
     useEffect(() => {
@@ -48,7 +48,8 @@ export function OrdersPage({ cart }) {
                                         <div>{order.id}</div>
                                     </div>
                                 </div>
-                                <OrderDetails order={order}/>
+                                <OrderDetails order={order}
+                                loadCart={loadCart}/>
                             </div>
                         )
                     })}

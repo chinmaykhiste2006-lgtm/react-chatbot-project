@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import './header.css';
+import { useState } from 'react';
 
 export function Header({ cart }) {
 let totalQuantity = 0;
@@ -7,6 +8,13 @@ let totalQuantity = 0;
 cart.forEach((cartItem) => {
     totalQuantity+=cartItem.quantity;
 })
+
+const [text, setText] = useState('');
+
+function changeText(event){
+
+    setText(event.target.value);
+}
 
     return (
         <>
@@ -21,9 +29,11 @@ cart.forEach((cartItem) => {
                 </div>
 
                 <div className="middle-section">
-                    <input className="search-bar" type="text" placeholder="Search" />
+                    <input className="search-bar" type="text" placeholder="Search" 
+                    onChange={changeText}/>
 
-                    <button className="search-button">
+                    <button className="search-button"
+                    onClick={console.log(text)}>
                         <img className="search-icon" src="images/icons/search-icon.png" />
                     </button>
                 </div>
