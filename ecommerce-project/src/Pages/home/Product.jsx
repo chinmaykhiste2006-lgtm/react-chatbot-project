@@ -43,6 +43,7 @@ const addToCart = async () => {
                             {formatMoney(product.priceCents)}
                         </div>
 
+
                         <div className="product-quantity-container">
                             <select value={quantity} onChange={selectQuantity}>
                                 <option value="1">1</option>
