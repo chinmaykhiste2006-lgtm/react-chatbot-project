@@ -78,6 +78,7 @@ setIsAdded(false);
                         </div>
 
                         <button className="add-to-cart-button button-primary"
+                        data-testid="add-to-cart-button"
                         onClick = {() => {
                             addToCart();
                             showAddedToCart();
